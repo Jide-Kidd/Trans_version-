@@ -1,0 +1,782 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx}
+% \usepackage{subcaption}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{amstext}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{epstopdf}
+\usepackage{CJK}
+\usepackage{multicol}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{color}
+\usepackage{enumerate}
+\usepackage{tabularx}
+\usepackage{footnote}
+\usepackage{bm}
+%\usepackage{caption}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{gensymb}
+\usepackage{booktabs} 
+
+
+\makesavenoteenv{tabular}
+\allowdisplaybreaks[0]
+
+
+% \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proof}{Proof}[section]
+\newtheorem{proposition}{Proposition}
+\newtheorem{example}{Example}
+\newtheorem{Theorem}{Theorem}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+% *** GRAPHICS RELATED PACKAGES ***
+%
+\ifCLASSINFOpdf
+  % \usepackage[pdftex]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../pdf/}{../jpeg/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\else
+  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+  % will default to the driver specified in the system graphics.cfg if no
+  % driver is specified.
+  % \usepackage[dvips]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../eps/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.eps}
+\fi
+% graphicx was written by David Carlisle and Sebastian Rahtz. It is
+% required if you want graphics, photos, etc. graphicx.sty is already
+% installed on most LaTeX systems. The latest version and documentation
+% can be obtained at: 
+% http://www.ctan.org/pkg/graphicx
+% Another good source of documentation is "Using Imported Graphics in
+% LaTeX2e" by Keith Reckdahl which can be found at:
+% http://www.ctan.org/pkg/epslatex
+%
+% latex, and pdflatex in dvi mode, support graphics in encapsulated
+% postscript (.eps) format. pdflatex in pdf mode supports graphics
+% in .pdf, .jpeg, .png and .mps (metapost) formats. Users should ensure
+% that all non-photo figures use a vector format (.eps, .pdf, .mps) and
+% not a bitmapped formats (.jpeg, .png). The IEEE frowns on bitmapped formats
+% which can result in "jaggedy"/blurry rendering of lines and letters as
+% well as large increases in file sizes.
+%
+% You can find documentation about the pdfTeX application at:
+% http://www.tug.org/applications/pdftex
+
+
+
+
+
+% *** MATH PACKAGES ***
+%
+%\usepackage{amsmath}
+% A popular package from the American Mathematical Society that provides
+% many useful and powerful commands for dealing with mathematics.
+%
+% Note that the amsmath package sets \interdisplaylinepenalty to 10000
+% thus preventing page breaks from occurring within multiline equations. Use:
+%\interdisplaylinepenalty=2500
+% after loading amsmath to restore such page breaks as IEEEtran.cls normally
+% does. amsmath.sty is already installed on most LaTeX systems. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/amsmath
+
+
+
+
+
+% *** SPECIALIZED LIST PACKAGES ***
+%
+%\usepackage{algorithmic}
+% algorithmic.sty was written by Peter Williams and Rogerio Brito.
+% This package provides an algorithmic environment fo describing algorithms.
+% You can use the algorithmic environment in-text or within a figure
+% environment to provide for a floating algorithm. Do NOT use the algorithm
+% floating environment provided by algorithm.sty (by the same authors) or
+% algorithm2e.sty (by Christophe Fiorio) as the IEEE does not use dedicated
+% algorithm float types and packages that provide these will not provide
+% correct IEEE style captions. The latest version and documentation of
+% algorithmic.sty can be obtained at:
+% http://www.ctan.org/pkg/algorithms
+% Also of interest may be the (relatively newer and more customizable)
+% algorithmicx.sty package by Szasz Janos:
+% http://www.ctan.org/pkg/algorithmicx
+
+
+
+
+% *** ALIGNMENT PACKAGES ***
+%
+%\usepackage{array}
+% Frank Mittelbach's and David Carlisle's array.sty patches and improves
+% the standard LaTeX2e array and tabular environments to provide better
+% appearance and additional user controls. As the default LaTeX2e table
+% generation code is lacking to the point of almost being broken with
+% respect to the quality of the end results, all users are strongly
+% advised to use an enhanced (at the very least that provided by array.sty)
+% set of table tools. array.sty is already installed on most systems. The
+% latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/array
+
+
+% IEEEtran contains the IEEEeqnarray family of commands that can be used to
+% generate multiline equations as well as matrices, tables, etc., of high
+% quality.
+
+
+
+
+% *** SUBFIGURE PACKAGES ***
+%\ifCLASSOPTIONcompsoc
+%  \usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+%\else
+%  \usepackage[caption=false,font=footnotesize]{subfig}
+%\fi
+% subfig.sty, written by Steven Douglas Cochran, is the modern replacement
+% for subfigure.sty, the latter of which is no longer maintained and is
+% incompatible with some LaTeX packages including fixltx2e. However,
+% subfig.sty requires and automatically loads Axel Sommerfeldt's caption.sty
+% which will override IEEEtran.cls' handling of captions and this will result
+% in non-IEEE style figure/table captions. To prevent this problem, be sure
+% and invoke subfig.sty's "caption=false" package option (available since
+% subfig.sty version 1.3, 2005/06/28) as this is will preserve IEEEtran.cls
+% handling of captions.
+% Note that the Computer Society format requires a larger sans serif font
+% than the serif footnote size font used in traditional IEEE formatting
+% and thus the need to invoke different subfig.sty package options depending
+% on whether compsoc mode has been enabled.
+%
+% The latest version and documentation of subfig.sty can be obtained at:
+% http://www.ctan.org/pkg/subfig
+
+
+
+
+% *** FLOAT PACKAGES ***
+%
+%\usepackage{fixltx2e}
+% fixltx2e, the successor to the earlier fix2col.sty, was written by
+% Frank Mittelbach and David Carlisle. This package corrects a few problems
+% in the LaTeX2e kernel, the most notable of which is that in current
+% LaTeX2e releases, the ordering of single and double column floats is not
+% guaranteed to be preserved. Thus, an unpatched LaTeX2e can allow a
+% single column figure to be placed prior to an earlier double column
+% figure.
+% Be aware that LaTeX2e kernels dated 2015 and later have fixltx2e.sty's
+% corrections already built into the system in which case a warning will
+% be issued if an attempt is made to load fixltx2e.sty as it is no longer
+% needed.
+% The latest version and documentation can be found at:
+% http://www.ctan.org/pkg/fixltx2e
+
+
+%\usepackage{stfloats}
+% stfloats.sty was written by Sigitas Tolusis. This package gives LaTeX2e
+% the ability to do double column floats at the bottom of the page as well
+% as the top. (e.g., "\begin{figure*}[!b]" is not normally possible in
+% LaTeX2e). It also provides a command:
+%\fnbelowfloat
+% to enable the placement of footnotes below bottom floats (the standard
+% LaTeX2e kernel puts them above bottom floats). This is an invasive package
+% which rewrites many portions of the LaTeX2e float routines. It may not work
+% with other packages that modify the LaTeX2e float routines. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/stfloats
+% Do not use the stfloats baselinefloat ability as the IEEE does not allow
+% \baselineskip to stretch. Authors submitting work to the IEEE should note
+% that the IEEE rarely uses double column equations and that authors should try
+% to avoid such use. Do not be tempted to use the cuted.sty or midfloat.sty
+% packages (also by Sigitas Tolusis) as the IEEE does not format its papers in
+% such ways.
+% Do not attempt to use stfloats with fixltx2e as they are incompatible.
+% Instead, use Morten Hogholm'a dblfloatfix which combines the features
+% of both fixltx2e and stfloats:
+%
+% \usepackage{dblfloatfix}
+% The latest version can be found at:
+% http://www.ctan.org/pkg/dblfloatfix
+
+
+
+
+%\ifCLASSOPTIONcaptionsoff
+%  \usepackage[nomarkers]{endfloat}
+% \let\MYoriglatexcaption\caption
+% \renewcommand{\caption}[2][\relax]{\MYoriglatexcaption[#2]{#2}}
+%\fi
+% endfloat.sty was written by James Darrell McCauley, Jeff Goldberg and 
+% Axel Sommerfeldt. This package may be useful when used in conjunction with 
+% IEEEtran.cls'  captionsoff option. Some IEEE journals/societies require that
+% submissions have lists of figures/tables at the end of the paper and that
+% figures/tables without any captions are placed on a page by themselves at
+% the end of the document. If needed, the draftcls IEEEtran class option or
+% \CLASSINPUTbaselinestretch interface can be used to increase the line
+% spacing as well. Be sure and use the nomarkers option of endfloat to
+% prevent endfloat from "marking" where the figures would have been placed
+% in the text. The two hack lines of code above are a slight modification of
+% that suggested by in the endfloat docs (section 8.4.1) to ensure that
+% the full captions always appear in the list of figures/tables - even if
+% the user used the short optional argument of \caption[]{}.
+% IEEE papers do not typically make use of \caption[]'s optional argument,
+% so this should not be an issue. A similar trick can be used to disable
+% captions of packages such as subfig.sty that lack options to turn off
+% the subcaptions:
+% For subfig.sty:
+% \let\MYorigsubfloat\subfloat
+% \renewcommand{\subfloat}[2][\relax]{\MYorigsubfloat[]{#2}}
+% However, the above trick will not work if both optional arguments of
+% the \subfloat command are used. Furthermore, there needs to be a
+% description of each subfigure *somewhere* and endfloat does not add
+% subfigure captions to its list of figures. Thus, the best approach is to
+% avoid the use of subfigure captions (many IEEE journals avoid them anyway)
+% and instead reference/explain all the subfigures within the main caption.
+% The latest version of endfloat.sty and its documentation can obtained at:
+% http://www.ctan.org/pkg/endfloat
+%
+% The IEEEtran \ifCLASSOPTIONcaptionsoff conditional can also be used
+% later in the document, say, to conditionally put the References on a 
+% page by themselves.
+
+
+
+
+% *** PDF, URL AND HYPERLINK PACKAGES ***
+%
+%\usepackage{url}
+% url.sty was written by Donald Arseneau. It provides better support for
+% handling and breaking URLs. url.sty is already installed on most LaTeX
+% systems. The latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/url
+% Basically, \url{my_url_here}.
+
+
+
+
+% *** Do not adjust lengths that control margins, column widths, etc. ***
+% *** Do not use packages that alter fonts (such as pslatex).         ***
+% There should be no need to do such things with IEEEtran.cls V1.6 and later.
+% (Unless specifically asked to do so by the journal or conference you plan
+% to submit to, of course. )
+
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+
+\newcommand{\yl}[1]{{\color{red}{\textit{{\footnotesize Yulin:} {\scriptsize #1}}}}}
+\newcommand{\jy}[1]{{\color{blue}{\textit{{\footnotesize Jide:} {\scriptsize #1}}}}}
+% \newcommand{\xl}[1]{{\color{dkgreen}{\textit{{\footnotesize Xianglin:} {\scriptsize #1}}}}}
+% \newcommand{\fk}[1]{{\color{pink}{\textit{{\footnotesize Fengkai:} {\scriptsize #1}}}}}
+
+\begin{document}
+
+
+%
+% paper title
+% Titles are generally capitalized except for words such as a, an, and, as,
+% at, but, by, for, in, nor, of, on, or, the, to and up, which are usually
+% not capitalized unless they are the first or last word of the title.
+% Linebreaks \\ can be used within to get better formatting as desired.
+% Do not put math or special symbols in the title.
+\title{{An Eigen-Based High-Precision AoA Estimation for Frequency-Mixing RIS-Assisted Positioning}}
+%
+%
+% author names and IEEE memberships
+% note positions of commas and nonbreaking spaces ( ~ ) LaTeX will not break
+% a structure at a ~ so this keeps an author's name from being broken across
+% two lines.
+% use \thanks{} to gain access to the first footnote area
+% a separate \thanks must be used for each paragraph as LaTeX2e's \thanks
+% was not built to handle multiple paragraphs
+%
+
+\author{
+    \IEEEauthorblockN{Yulin Su\textsuperscript{\dag}, Xianglin Shi\textsuperscript{\dag}, Jide Yuan\textsuperscript{\dag}, Yuli Yang\textsuperscript{\dag}} 
+    \IEEEauthorblockA{\textsuperscript{\dag}School of Electronic and Information Engineering, Soochow University, Suzhou, China}
+    \IEEEauthorblockA{Email:\{ylsu7668,xlshi430\}@stu.suda.edu.cn; \{jide\_yuan, yuli.yang\}@suda.edu.cn}
+    % \thanks{This work was supported in part by the National Natural Science Foundation of China under Grant 62301350, and in part by the Natural Science Foundation of the Jiangsu Higher Education Institutions of China with Grant 23KJB510027.}
+}
+
+% note the % following the last \IEEEmembership and also \thanks - 
+% these prevent an unwanted space from occurring between the last author name
+% and the end of the author line. i.e., if you had this:
+% 
+% \author{....lastname \thanks{...} \thanks{...} }
+%                     ^------------^------------^----Do not want these spaces!
+%
+% a space would be appended to the last name and could cause every name on that
+% line to be shifted left slightly. This is one of those "LaTeX things". For
+% instance, "\textbf{A} \textbf{B}" will typeset as "A B" not "AB". To get
+% "AB" then you have to do: "\textbf{A}\textbf{B}"
+% \thanks is no different in this regard, so shield the last } of each \thanks
+% that ends a line with a % and do not let a space in before the next \thanks.
+% Spaces after \IEEEmembership other than the last one are OK (and needed) as
+% you are supposed to have spaces between the names. For what it is worth,
+% this is a minor point as most people would not even notice if the said evil
+% space somehow managed to creep in.
+
+
+
+% The paper headers
+%\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2015}%
+%{Shell \MakeLowercase{\textit{et al.}}: Bare Demo of IEEEtran.cls for IEEE Journals}
+% The only time the second header will appear is for the odd numbered pages
+% after the title page when using the twoside option.
+% 
+% *** Note that you probably will NOT want to include the author's ***
+% *** name in the headers of peer review papers.                   ***
+% You can use \ifCLASSOPTIONpeerreview for conditional compilation here if
+% you desire.
+
+
+
+
+% If you want to put a publisher's ID mark on the page you can do it like
+% this:
+%\IEEEpubid{0000--0000/00\$00.00~\copyright~2015 IEEE}
+% Remember, if you use this you must call \IEEEpubidadjcol in the second
+% column for its text to clear the IEEEpubid mark.
+
+
+
+% use for special paper notices
+%\IEEEspecialpapernotice{(Invited Paper)}
+
+
+
+
+% make the title area
+\maketitle
+
+% As a general rule, do not put math, special symbols or citations
+% in the abstract or keywords.
+\begin{abstract}
+
+\end{abstract}
+
+% Note that keywords are not normally used for peerreview papers.
+\begin{IEEEkeywords}
+
+%\LaTeX, paper, template.
+\end{IEEEkeywords}
+
+
+
+
+
+
+% For peer review papers, you can put extra information on the cover
+% page as needed:
+% \ifCLASSOPTIONpeerreview
+% \begin{center} \bfseries EDICS Category: 3-BBND \end{center}
+% \fi
+%
+% For peerreview papers, this IEEEtran command inserts a page break and
+% creates the second title. It will be ignored for other modes.
+\IEEEpeerreviewmaketitle
+
+% \jy{remember to highlight your modification in different color. I will check that.}
+
+\section{Introduction}
+\subsection{Related Work}
+\subsection{Main Contributions}
+
+
+
+
+
+
+
+
+
+
+\section{System Model and Problem Formulation}
+We consider a scenario where a multi-antenna base station (BS) serves $K$ single-antenna mobile users with the assistance of $N$ frequency‑mixing RISs (FMx‑RISs). The environment may include moving blockers that occasionally obstruct the line‑of‑sight (LOS) path between a user and a specific RIS. The BS is equipped with a uniform linear array (ULA) of $M$ antennas, and each FMx‑RIS consists of $I$ reflecting elements.
+
+\subsection{Deployment Scenario and Channel Model}
+The BS is located at the origin $\mathbf{u}_0=(0,0)$. The position of the $n$-th FMx‑RIS is $\mathbf{u}_n=(x_n,y_n)$, $n\in\{1,\dots,N\}$, and the $k$-th user moves along a random trajectory $\mathbf{u}_{\mathrm{ue},k}(t)=(x_k(t),y_k(t))$. Users may change speed and direction randomly according to a Markov mobility model, with a high speed $v_{high}$ and a slow speed $v_{low}$. A blocker is modeled as a rectangular obstacle that can appear anywhere in the environment and moves with constant velocity; it blocks a specific RIS-user link when its projection intersects the direct geometric path between the user and the RIS.
+
+A FMx-RIS imposes on the incident signal a time‑varying phase shift that acts as a frequency mixer~\cite{}. Concretely, each element $i$ of the $n$-th FMx‑RIS introduces a reflection coefficient
+\begin{equation}
+\phi_{n,i}(t)=e^{j(2\pi f_n t+\varphi_{n,i})},
+\end{equation}
+where $f_n$ is a unique frequency offset assigned to the $n$-th RIS, serving as its "fingerprint'', and $\varphi_{n,i}$ is an adjustable phase that can be optimized for beamforming. At the receiver, this allows perfect separation of the contributions from different RISs and the direct path in the frequency domain, eliminating the path‑ambiguity problem that plagues conventional RIS systems.
+
+All channels follow a geometric channel model. Assuming a ULA equipped at the receiver side, the LoS
+channel between Rx and Tx can be modeled as a steering vector, and is given by
+\begin{equation}
+\mathbf{v}(\theta,\lambda,K)=\big[1,e^{-j\frac{2\pi d}{\lambda}\cos\theta},\dots,e^{-j\frac{2\pi(K-1)d}{\lambda}\cos\theta}\big]^T,
+\end{equation}
+where $\theta$ is the angle of arrival/departure, $\lambda$ the wavelength, $d$ the antenna spacing, and $K$ the array size.
+
+We assume no direct link between the users and the BS.For a narrowband transmit signal $s_k$ from $k$-th user with power $p_k$, the received baseband signal associated with $n$-th FMx-RIS at the BS can be expressed as
+\begin{equation}
+\mathbf{y}_{k,n} = \sqrt{p_k}\;\mathbf{G}_{n}\mathbf{\Phi}_n\mathbf{h}_{k,n} s_k + \mathbf{n}_{k,n},
+\label{eq:ris_signal}
+\end{equation}
+where
+\begin{equation}
+\mathbf{G}_n=\beta_n\mathbf{v}(\vartheta_{\mathrm{br},n},\lambda_{c,n},M)\mathbf{v}^T(\vartheta_{\mathrm{rb},n},\lambda_{c,n},I)\in\mathbb{C}^{M\times I} 
+\end{equation}
+is the RIS‑to‑BS channel matrix, with $\beta_n$ the path loss, $\vartheta_{\mathrm{br},n}$ the AoA at the BS, and $\vartheta_{\mathrm{rb},n}$ the AoD from the RIS;
+\begin{equation}
+\mathbf{h}_{k,n}=\alpha_{k,n}\mathbf{v}(\vartheta_{\mathrm{ru},k,n},\lambda_c,I)\in\mathbb{C}^{I\times 1}
+\end{equation}
+is the user‑to‑RIS channel vector, with $\alpha_{k,n}$ the path loss and $\vartheta_{\mathrm{ru},k,n}$ the AoA at the RIS;
+\begin{equation}
+\mathbf{\Phi}_n=\operatorname{diag}\{e^{j\varphi_{n,i}}\}_{i=1}^{I}
+\end{equation}
+is the static phase‑shift matrix of RIS $n$ after removing the frequency‑mixing term;
+$\mathbf{n}_{k,n}$ is the AWGN with entries following $\mathcal{CN}(0,\sigma^2_{k,n})$.
+
+Note that the frequency offset $f_n$ has already been removed in the baseband representation~\eqref{eq:ris_signal}, and only the tunable phases $\varphi_{n,i}$ remain.
+
+\subsection{User Mobility Mode}
+Let $v_k(t) \ge  0$ and $\omega _k(t) \in [0,2\pi)$ represent the speed and moving direction of $k$-th user at time slot $t$. 
+We assume both $v_k(t)$ and $\omega _k(t)$ follow the Markov process with the updating rule given as 
+\begin{equation}
+    v_k(t+1)=\begin{cases}
+v_k(t) & \mathrm{with\ prob.}\ 1-p_s,\\
+v_\mathrm{low} & \mathrm{with\ prob.}\ p_s\ \text{if}\ v_k(t)=v_\mathrm{high},\\
+v_\mathrm{high} & \mathrm{with\ prob.}\ p_s\ \text{if}\ v_k(t)=v_\mathrm{low},
+\end{cases}
+\end{equation}
+and
+\begin{equation}
+    \omega_k(t+1)=\begin{cases}
+    \omega_k(t)&\mathrm{with\ prob. }\ 1-p_d,\\
+    \theta_\mathrm{random}&\mathrm{with\ prob. }\ p_d,
+    \end{cases}
+\end{equation}
+where $v_{\mathrm{high}}$ and $v_{\mathrm{low}}$ denote the max and min speeds of a moving user with $v_{\mathrm{high}} > v_{\mathrm{low}} \ge 0$, and $\theta_{\mathrm{random}} \in [0, 2\pi)$ denotes a random angle, independently drawn from $\mathcal{U}[0, 2\pi)$. 
+Additionally, $p_s \in [0, 1]$ and $p_d \in [0, 1]$ denote the transition probabilities for the changes in speed and moving direction, respectively. 
+It is assumed that the initial speed and moving direction of $k$-th user are set as $v_k(0) = v_{\mathrm{low}}$ and $\omega _k(0) = \theta_{\mathrm{random}}$. 
+Furthermore, to prevent user from exiting the boundary, $\omega _k(t + 1)$ is additionally updated to its opposite direction represented as $\omega_ k(t+ 1) +\pi$ if $\bar{x}_k(t+1) \notin \mathcal{X}$ or $ \bar{y}_k(t+1)\notin \mathcal{Y}$, with 
+$\mathcal{X}$ and $\mathcal{Y}$ being the admissible ranges of the $x$- and $y$-coordinates. 
+Supposing $\bigtriangleup_T$ denotes the time duration of each time slot, the position of the $k$-th user $p_k(t + 1) =[\bar{x}_k(t + 1), \bar{y}_k(t + 1)]$ at time slot $t + 1$ is determined by
+\begin{equation}
+\begin{cases}
+\bar{x}_k(t+1)=\bar{x}_k(t)+v_k(t+1)\Delta_T\cos{(\omega_k(t+1))},\\
+\bar{y}_k(t+1)=\bar{y}_k(t)+v_k(t+1)\Delta_T\sin{(\omega_k(t+1))}.
+\end{cases}
+\end{equation}
+
+\subsection{Multi‑RIS Beam Management as a Dec‑POMDP}
+\label{sec:dec_pomdp}
+
+In our prior work~\cite{}, we derived an intrinsic relationship between the received signal and the angle of arrival $\vartheta_{\mathrm{ru},n}$, and proposed an Eigen‑based Iterative Refinement (EIR) algorithm that approaches the Cramér‑Rao bound. The core of EIR is iteratively solving a high‑order polynomial (i.e., computing the eigenvalues of an $I$-dimensional companion matrix) until convergence. The per‑RIS computational complexity scales as $\mathcal{O}(I^3)$ per iteration.
+
+While EIR achieves outstanding accuracy, it becomes the dominant latency source. In a multi‑RIS, multi‑user dynamic environment, performing EIR in real time is infeasible. This motivates the design of a light‑weight, learning‑based coarse angle estimator as the first layer of our framework.
+
+To overcome the above challenges, we cast the problem of joint beam management across $N$ RISs as a decentralized partially observable Markov decision process (Dec‑POMDP). The key idea is to decompose the global control into $N$ local agents, each controlling the phase configuration of one RIS, while encouraging collaboration through a carefully designed team reward and a limited information exchange.
+
+Formally, the Dec‑POMDP is defined by the tuple $\big(\mathcal{S},\{\mathcal{A}_n\},\mathcal{T},\{r_n\},\{\mathcal{O}_n\},\mathcal{G}\big)$, where
+\begin{itemize}
+    \item $\mathcal{S}$ is the global state, comprising all user positions, blocker positions, and channel coefficients. None of the agents has direct access to $\mathcal{S}$.
+    \item $\mathcal{A}_n=[0,2\pi)^I$ is the continuous action space of RIS $n$, i.e., the phase settings $\{\varphi_{n,i}\}_{i=1}^I$.
+    \item $\mathcal{T}:\mathcal{S}\times\mathcal{A}_1\times\cdots\times\mathcal{A}_N\to\Delta(\mathcal{S})$ is the state transition kernel, governed by user mobility and the environment dynamics.
+    \item $r_n:\mathcal{S}\times\mathcal{A}_1\times\cdots\times\mathcal{A}_N\to\mathbb{R}$ is the local reward for RIS $n$. In this work, we define a shared team reward
+    
+    \TODO{design the rule of team reward $r_n(t)$}
+    
+    \item $\mathcal{O}_n$ is the observation of RIS $n$.
+    %, consisting of
+    %
+%the magnitude of $x_n$ computed from the decoupled signal $\mathbf{y}_n$, which implicitly encodes the angle information;
+    %     \item the current phase configuration $\{\varphi_{n,i}\}_{i=1}^I$;
+    % \end{itemize}
+    \item $\mathcal{G}=(\mathcal{V},\mathcal{E})$ is the communication graph among RISs. 
+    
+    \TODO{design the rule of G }
+\end{itemize}
+
+Each RIS agent learns a policy $\pi_n(a_n|o_n,\mathbf{m}_n)$,  where \(a_n \in \mathcal{A}_n\) is the phase adjustment action, \(o_n \in \mathcal{O}_n\) is the local observation, and \(\mathbf{m}_n\) denotes the messages aggregated from its graph neighbors via the GNN collaboration layer. The goal is to maximize the expected cumulative team reward $\mathbb{E}\big[\sum_{t=0}^{\infty}\gamma^t r(t)\big]$ while operating under severe latency constraints that preclude any centralized computation or full CSI exchange.
+
+% The three‑layer framework proposed in Section\TODO{ref} directly addresses this Dec‑POMDP: the ResNet solving layer provides a fast coarse estimate of the angles implicit in $\mathcal{O}_n$; the DRL tracking layer learns $\pi_n$ for local beam optimization; and the GNN collaboration layer implements the message aggregation function that computes $\mathbf{m}_n$.
+
+The proposed framework addresses this Dec‑POMDP through a two-stage architecture augmented with multi‑agent coordination.
+
+\section{Single-RIS Beam Tracking}
+\label{sec:single_ris}
+The foundation of our framework is a per‑RIS module that enables each FMx‑RIS to autonomously track a mobile user with minimal online overhead.
+This module itself is composed of two stages.
+% :a \textbf{ResNet‑based coarse angle solver} that replaces the computationally intensive eigen‑decomposition of the prior EIR algorithm~\cite{} with a lightweight feed‑forward network, providing an initial phase configuration at negligible cost; and a \textbf{DRL‑based fine phase tracker} that continuously adjusts the reflection coefficients to maintain maximal received power under random user mobility.Together, these two stages realize a complete single‑RIS tracking solution that inherits the high accuracy of the model‑driven EIR approach while eliminating its online complexity bottleneck. 
+%Importantly, the compact state design, made possible by the frequency‑mixing capability of FMx‑RIS, will serve as the foundation for the multi‑RIS collaboration layer developed in Section~\ref{sec:gnn_collaboration}.
+
+\subsection{Lightweight Neural Network for Cold-Start Initialization}
+\label{sec:resnet}
+The EIR algorithm spends the majority of its per‑iteration budget on solving the $I$-th order polynomial 
+\begin{equation}
+    \label{eq:polynomial}
+    P(z_n) = z_n^{I} - x_n z_n + x_n - 1 = 0
+\end{equation}
+ via eigenvalue decomposition. However, the mapping from the compressed observation $x_n$ to the optimal phase correction $\psi_n$ is deterministic and non-sequential. The solution depends only on the current $x_n$, not on the iteration history. This observation motivates replacing the online polynomial solver with a learned direct mapping $f_\theta: x_n \mapsto \psi_n$, where the heavy computation is amortized offline during training.
+
+We design a compact residual Multilayer Perceptron (ResMLP) that predicts the normalized phase correction $\hat{\psi}_n \in [-1, 1]$ from a two-dimensional input feature vector. 
+
+From the decoupled baseband signal $\mathbf{y}_n$, the BS first computes $x_n=\frac{\mathbf{v}\left(\vartheta_{\text{br},n},\lambda_{c,n},M\right)^H{\mathbf{y}}_n}{\sqrt{p}M\alpha_{n}\beta_{n}s}$. We then decompose $x_n$ into its phase angle and magnitude:
+\begin{equation}
+\mathbf{f}_n = \big[\,\angle x_n,\; |x_n|\,\big] \;\in\; \mathbb{R}^2.
+\end{equation}
+These two features jointly encode the implicit relationship between the unknown phase parameter $\psi_n$ and the observation $x_n$. The phase angle $\angle x_n$ captures the oscillatory behavior of the polynomial, while the magnitude $|x_n|$ reflects the interference pattern at the current phase configuration.
+
+The network is trained offline via supervised learning.
+Training samples $(\mathbf{f}_n^{(i)}, \psi_n^{(i)})$ are generated synthetically by evaluating the closed-form relationship in \eqref{eq:polynomial} for uniformly sampled $\psi_n \in [-0.99, 0.99]$, with additive complex Gaussian noise injected into $x_n$ to simulate realistic channel conditions at various SNR levels. The loss function is
+the mean squared error
+\begin{equation}
+\mathcal{L}_{\text{ResMLP}} = \frac{1}{N_{\text{train}}}
+\sum_{i=1}^{N_{\text{train}}} \big(\hat{\psi}_n^{(i)} - \psi_n^{(i)}\big)^2.
+\label{eq:resmlp_loss}
+\end{equation}
+
+Once trained, the ResMLP replaces the polynomial root-finding step in the EIR iterative loop. The modified procedure is summarized in Algorithm~\ref{alg:coldstart}.
+
+\begin{algorithm}[t]
+\caption{Accelerated Cold-Start with ResMLP}
+\label{alg:coldstart}
+\begin{algorithmic}[1]
+\REQUIRE steering vector $\mathbf{v}\left(\vartheta_{\text{br},n},\lambda_{c,n},M\right)^H$, random $\varphi_n^{(0)}$, $\hat{\psi}^{(0)}_n=\pi$, $k \gets 0$, small positive threshold $\epsilon > 0$ 
+\WHILE{$|\hat{\psi}_n^{(k)}| > \epsilon$ \AND $k < K_{\max}$}
+    \STATE $k \gets k + 1$
+    \STATE $\varphi_n^{(k)}=\varphi_n^{(k-1)}-\hat{\psi}_n^{(k-1)}$
+    \STATE configure $\boldsymbol{\Phi}_n^{(k)}$ with $\varphi^{(k)}_{n,i}=-\pi (i-1)\varphi_n^{(k)}$
+    \STATE receive $\mathbf{y}^{(k)}$ at $k$ time sample 
+    \STATE Extract features $\mathbf{f}_n \gets [\angle x_n, |x_n|]$.
+    \STATE Predict phase correction $\hat{\psi}_n^{(k)} \gets \text{ResMLP}(\mathbf{f}_n)$.
+\ENDWHILE
+\RETURN $\varphi_n^{(k)}$.
+\end{algorithmic}
+\end{algorithm}
+
+The $\mathcal{O}(I^3)$ companion-matrix eigenvalue decomposition is replaced by an $\mathcal{O}(1)$ neural network forward pass. Although the phase estimate yielded by each iteration is less precise, the dramatic reduction in per-iteration computational latency allows the optimization loop to run far more iterations within the same time budget. This ultimately delivers faster overall convergence to a serviceable phase configuration. Meanwhile, our results further demonstrate that the proposed method requires fewer iterations to converge, exhibits lower sensitivity to noise, and boasts superior convergence efficiency and robustness.
+
+
+\subsection{Amplitude-Driven DRL Tracker for Online Closed-Loop
+Control}
+\label{sec:drl_tracker}
+
+
+\section{Multi-Agent Cooperative Phase Tracking Framework}
+\label{sec:gnn_collaboration}
+In this section, we propose
+
+
+% \subsection{System Model  }
+% Consider a wireless communication system with $N$ FMx-RISs, each equipped with $I$ reflecting elements. The base station (BS) is equipped with a uniform linear array (ULA) of $M$ antennas, and the user equipment (UE) has a single antenna and moves continuously. We focus on the phase tracking task: each agent needs to adjust the phase parameter $\varphi_n$ of its RIS in real time to compensate for the phase variation introduced by UE mobility, so that the received signal power at the BS is maximized. 
+
+% According to the signal model in our previous work~\cite{}, the received signal from the \(n\)-th FMx-RIS is given by
+% \begin{equation}
+% \mathbf{y}_n = \sqrt{p}\, \mathbf{G}_n \mathbf{\Phi}_n \mathbf{h}_n s + \mathbf{n}_n,
+% \end{equation}
+% where \(\mathbf{G}_n\) is the RIS-to-BS channel matrix, \(\mathbf{h}_n\) the UE-to-RIS channel vector, \(\boldsymbol{\Phi}_n={\text{diag}}\{e^{j\varphi_{n,i}}\}_{i=1}^I \) the reflection coefficient matrix with the additional phase shift $\varphi_{n,i}=-\pi (i-1)\varphi_n$ for the $i$-th element, \(s\) the transmitted symbol, \(p\) the transmit power, and \(\mathbf{n}_n\) complex Gaussian noise. Thanks to the frequency-shift fingerprint of each FMx-RIS, the signals from different RISs can be separated in the frequency domain. Hence each agent \(n\) can obtain a scalar observation$x_n=\frac{\mathbf{v}\left(\vartheta_{\text{br},n},\lambda_{c,n},M\right)^H{\mathbf{y}}_n}{\sqrt{p}M\alpha_{n}\beta_{n}s},$where \(\mathbf{v}\left(\vartheta_{\text{br},n},\lambda_{c,n},M\right)\) is the steering vector towards the BS. The magnitude \(|x_n|\) is directly related to the current phase \(\varphi_n\) set by the agent and the true angle of arrival \(\vartheta_{\mathrm{ru},n}\). The ideal phase is defined as
+% \begin{equation}
+% \varphi^*_n=-\tfrac{2d}{\lambda_{c,n}} \cos\vartheta_{\text{rb},n}-\tfrac{2d}{\lambda_{c}} \cos\vartheta_{\text{ru},n},
+% \end{equation}
+% where \(\vartheta_{\text{rb},n}\) is a fixed RIS configuration parameter. The goal of each agent is to make \(\varphi_n\) approach \(\varphi^*_n\), thereby maximizing \(|x_n|\).
+
+% In the cooperative tracking setting, each agent \(n\) can only access its own observation \(\{x_n\}\) and its current \(\varphi_n\); it has no direct knowledge of \(\vartheta_{\mathrm{ru},n}\) or \(\varphi^*_n\). Agents exchange information through limited-bandwidth wireless links, forming a communication graph \(\mathcal{G}\). The objective of cooperation is to help an agent that suffers from blockage, strong noise, or an initial bias to quickly recover by exploiting reliable information from its neighbors.
+
+% %\subsection{Multi-Agent Graph Representation }
+% Each FMx-RIS is regarded as a node in the graph, and the set of nodes is \(\mathcal{V }={1,\ldots,N}\). Communication links are described by an adjacency matrix \(\mathbf{A} \in \{0,1\}^{N\times N}\), where \(A_{ij}=1\) means that agents \(i\) and \(j\) can directly exchange messages. In this work we adopt a \textbf{\emph{conditional communication}} strategy: the adjacency matrix is not fixed but is dynamically adjusted based on the real-time signal quality of the agents.
+
+% The local state of agent \(n\) at time \(t\) is defined as 
+% \begin{align}
+%     s_n(t)=[|x_n(t)|_{norm}, \varphi_n(t)_{norm}]^T,
+% \end{align}
+% where \(|x_n(t)|_{norm}\) is the normalized received signal magnitude, and \(\varphi_n(t)_{norm}\) the normalized current phase. The normalization parameters are obtained from pre‑collected statistics. 
+
+\subsection{Graph Attention Network for Message Passing} 
+To enable cooperation, we employ a graph attention network (GAT) for message passing. The GAT layer allows each agent to adaptively attend to the most useful information from its neighbors without requiring pre‑defined importance weights.
+
+Each agent \(n\) first encodes its local observation into an initial feature vector. The local state \(\mathbf{s}_n\) is mapped to a high-dimensional embedding \(\mathbf{h}_n^{(0)} = f_{\text{enc}}(\mathbf{s}_n)\) by a learnable encoder network \(f_{\text{enc}}\). This encoder is shared among all agents. %to maintain permutation invariance and facilitate knowledge transfer.
+
+Agents exchange messages through multiple rounds of graph attention. At round \(\ell\) (\(\ell = 1,\ldots,L\)), each agent \(i\) computes attention weights for its neighbors \(j\). Specifically, agent \(i\) projects its current embedding \(\mathbf{h}_i^{(\ell-1)}\) into a query vector \(\mathbf{q}_i^{(\ell)} = \mathbf{W}_Q^{(\ell)} \mathbf{h}_i^{(\ell-1)}\)  and the embedding of neighbor \(j\) is projected into a key vector \(\mathbf{k}_j^{(\ell)} = \mathbf{W}_K^{(\ell)} \mathbf{h}_j^{(\ell-1)}\) and a value vector \(\mathbf{v}_j^{(\ell)} = \mathbf{W}_V^{(\ell)} \mathbf{h}_j^{(\ell-1)}\), where  $\mathbf{W}_Q^{(\ell)}$, $\mathbf{W}_K^{(\ell)}$ and $\mathbf{W}_V^{(\ell)}$ are learnable parameters. The attention score from agent \(i\) to neighbor \(j\) is then computed as the scaled dot product
+\(
+e_{ij}^{(\ell)} = \frac{\mathbf{q}_i^{(\ell)\mathsf{T}} \mathbf{k}_j^{(\ell)}}{\sqrt{d_k}},
+\)
+where \(d_k\) is the dimension of the key vectors. To restrict information exchange to the predefined communication topology, we mask the attention scores of non-neighbors using the adjacency matrix \(\mathbf{A}\). The normalized attention weights are then obtained via a softmax function
+\(
+\alpha_{ij}^{(\ell)} = \frac{\exp(e_{ij}^{(\ell)})}{\sum_{k \in \mathcal{N}_i \cup \{i\}} \exp(e_{ik}^{(\ell)})}, k \in \mathcal{N}_i \cup \{i\}
+\)
+where \(\mathcal{N}_i\) denotes the set of neighbors of agent \(i\), and a self-loop (\(k=i\)) is included to retain the agent's own information.
+
+Next, agent \(i\) aggregates the value vectors from all neighbors (including itself) to obtain an updated embedding
+\(
+\mathbf{h}_i^{(\ell)} = f(\mathbf{h}_i^{(\ell-1)}+W_{out}\sum_{j \in \mathcal{N}_i \cup \{i\}} \alpha_{ij}^{(\ell)} \mathbf{v}_j^{(\ell)}) ,
+\)
+where $W_{out}$ is another learnable parameter and $f$ is a neural network.
+
+By stacking \(L\) such attention-based message passing layers, information can propagate to nodes that are multiple hops away. 
+After \(L\) rounds of message passing, each agent obtains a final context‑aware embedding \(\mathbf{h}_i^{(L)}\), which captures both its own local observation and cooperative information from its neighbors. This embedding is then fed into a policy network (a small feed‑forward network) that outputs a continuous action \(a_i\) (i.e., the phase adjustment). The entire model is trained end‑to‑end using a multi‑agent reinforcement learning algorithm such as MADDPG.
+
+
+
+ 
+
+ 
+
+
+
+\section{}
+
+
+\subsection{}%\jy{I suggest to include "Eigen" in the algorithm as we did spend a considerable spacing introducing it.}
+
+\subsection{}
+
+
+
+\section{Numerical Results}
+
+
+
+\section{Conclusion}
+
+
+
+
+
+
+
+% if have a single appendix:
+%\appendix[Proof of the Zonklar Equations]
+% or
+%\appendix  % for no appendix heading
+% do not use \section anymore after \appendix, only \section*
+% is possibly needed
+
+% use appendices with more than one appendix
+% then use \section to start each appendix
+% you must declare a \section before using any
+% \subsection or using \label (\appendices by itself
+% starts a section numbered zero.)
+%
+
+
+% \appendices
+% \section{Proof of Equation}
+% Appendix one text goes here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% you can choose not to have a title for an appendix
+% if you want by leaving the argument blank
+
+
+
+% use section* for acknowledgment
+
+
+
+% trigger a \newpage just before the given reference
+% number - used to balance the columns on the last page
+% adjust value as needed - may need to be readjusted if
+% the document is modified later
+%\IEEEtriggeratref{8}
+% The "triggered" command can be changed if desired:
+%\IEEEtriggercmd{\enlargethispage{-5in}}
+
+% references section
+
+% can use a bibliography generated by BibTeX as a .bbl file
+% BibTeX documentation can be easily obtained at:
+% http://mirror.ctan.org/biblio/bibtex/contrib/doc/
+% The IEEEtran BibTeX style support page is at:
+% http://www.michaelshell.org/tex/ieeetran/bibtex/
+%\bibliographystyle{IEEEtran}
+% argument is your BibTeX string definitions and bibliography database(s)
+%\bibliography{IEEEabrv,../bib/paper}
+%
+% <OR> manually copy in the resultant .bbl file
+% set second argument of \begin to the number of references
+% (used to reserve space for the reference number labels box)
+
+
+
+
+\footnotesize
+
+\bibliographystyle{IEEEtran}
+% \bibliography{bibtex/bib/syl_ref}
+%\bibliography{syl_ref}
+% \bibliography{bibtex/bib/IEEEexample}
+
+% biography section
+% 
+% If you have an EPS/PDF photo (graphicx package needed) extra braces are
+% needed around the contents of the optional argument to biography to prevent
+% the LaTeX parser from getting confused when it sees the complicated
+% \includegraphics command within an optional argument. (You could create
+% your own custom macro containing the \includegraphics command to make things
+% simpler here.)
+%\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{mshell}}]{Michael Shell}
+% or if you just want to reserve a space for a photo:
+
+% \begin{IEEEbiography}{Michael Shell}
+% Biography text here.
+% \end{IEEEbiography}
+
+% % if you will not have a photo at all:
+% \begin{IEEEbiographynophoto}{John Doe}
+% Biography text here.
+% \end{IEEEbiographynophoto}
+
+% % insert where needed to balance the two columns on the last page with
+% % biographies
+% %\newpage
+
+% \begin{IEEEbiographynophoto}{Jane Doe}
+% Biography text here.
+% \end{IEEEbiographynophoto}
+
+% You can push biographies down or up by placing
+% a \vfill before or after them. The appropriate
+% use of \vfill depends on what kind of text is
+% on the last page and whether or not the columns
+% are being equalized.
+
+%\vfill
+
+% Can be used to pull up biographies so that the bottom of the last one
+% is flush with the other column.
+%\enlargethispage{-5in}
+
+
+
+% that's all folks
+\end{document}
+
+
